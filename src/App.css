@@ -1,0 +1,163 @@
+/* ===== Parent Grid ===== */
+.parent {
+  min-height: 100vh;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 20px;
+  padding: 20px;
+  justify-items: center; 
+}
+
+/* ===== Card ===== */
+.card {
+  width: 250px;          
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 350px;
+  background-color: #000;
+  position: relative;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+
+/* Background Image */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  z-index: -1; 
+  filter: brightness(0.7);
+}
+
+/* ===== Top Section ===== */
+.top {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== Center Section ===== */
+.center {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  z-index: 2;
+}
+
+.content-shadow {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6); 
+  border-radius: 0 0 20px 20px;
+  background: rgba(0,0,0,0.35); 
+  padding: 15px;
+}
+
+/* ===== Headings & Text ===== */
+.center h1 {
+  font-size: 22px;
+  margin-bottom: 10px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.center p {
+  font-size: 14px;
+  line-height: 1.4;
+  opacity: 0.9;
+  color: #fff;
+}
+
+/* ===== Bottom Section ===== */
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  z-index: 2;
+}
+
+/* ===== Price ===== */
+.price {
+  font-size: 18px;
+  font-weight: bold;
+  color: #fff;
+}
+
+/* ===== Buttons ===== */
+.pick, .icon {
+  background-color: rgba(255, 255, 255, 0.85);
+  border: none;
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.icon {
+  border-radius: 50%;
+  padding: 10px;
+}
+
+.pick:hover, .icon:hover {
+  background-color: rgba(255, 255, 255, 1);
+  transform: translateY(-2px); 
+}
+
+.pick:focus, .icon:focus {
+  outline: none; 
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.8); 
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .parent {
+    grid-template-columns: repeat(2, 1fr); 
+  }
+}
+
+@media (max-width: 768px) {
+  .parent {
+    grid-template-columns: 1fr; 
+  }
+  .card {
+    width: 70%;
+    min-height: 300px;
+  }
+  .center h1 {
+    font-size: 20px;
+  }
+  .center p {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .center h1 {
+    font-size: 18px;
+  }
+  .center p {
+    font-size: 12px;
+  }
+}
